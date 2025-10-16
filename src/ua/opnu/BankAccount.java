@@ -3,12 +3,11 @@ package ua.opnu;
 public class BankAccount {
     String name;
     double balance;
-    double transactionFee;
+    double transactionFee = 0.0;
 
     public BankAccount(String name, double balance) {
         this.name = name;
         this.balance = balance;
-        this.transactionFee = 0.0;
     }
 
     public void setTransactionFee(double fee) {
@@ -16,25 +15,25 @@ public class BankAccount {
     }
 
     public void deposit(double amount) {
-        if (amount > 0) {
+        if (amount > 0)
             balance += amount;
-        }
     }
 
     public double getBalance() {
-        return this.balance;
+        return balance;
     }
 
     public boolean withdraw(double amount) {
-        if (amount + transactionFee <= balance && amount > 0) {
-            balance -= amount + transactionFee;
+        double total = amount + transactionFee;
+        if (total <= balance) {
+            balance -= total;
             return true;
         }
         return false;
     }
 
     public boolean transfer(BankAccount receiver, double amount) {
-        if (this.withdraw(amount)) {
+        if (withdraw(amount)) {
             receiver.deposit(amount);
             return true;
         }

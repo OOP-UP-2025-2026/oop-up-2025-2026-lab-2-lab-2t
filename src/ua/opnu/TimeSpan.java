@@ -1,46 +1,42 @@
 package ua.opnu;
 
+public class BankAccount {
+    String name;
+    double balance;
+    double transactionFee = 0.0;
 
-public class TimeSpan {
-
-    // TODO: add class fields
-
-    TimeSpan(int hours, int minutes) {
-        // TODO: write constructor body
+    public BankAccount(String name, double balance) {
+        this.name = name;
+        this.balance = balance;
     }
 
-    int getHours() {
-        return 0;
+    public void setTransactionFee(double fee) {
+        this.transactionFee = fee;
     }
 
-    int getMinutes() {
-        // TODO: write method body
-        return 0;
+    public void deposit(double amount) {
+        if (amount > 0)
+            balance += amount;
     }
 
-    void add(int hours, int minutes) {
-        // TODO: write method body
+    public double getBalance() {
+        return balance;
     }
 
-    void addTimeSpan(TimeSpan timespan) {
-        // TODO: write method body
+    public boolean withdraw(double amount) {
+        double total = amount + transactionFee;
+        if (total <= balance) {
+            balance -= total;
+            return true;
+        }
+        return false;
     }
 
-    double getTotalHours() {
-        // TODO: write method body
-        return 0;
-    }
-
-    int getTotalMinutes() {
-        // TODO: write method body
-        return 0;
-    }
-
-    void subtract(TimeSpan span) {
-        // TODO: write method body
-    }
-
-    void scale(int factor) {
-        // TODO: write method body
+    public boolean transfer(BankAccount receiver, double amount) {
+        if (withdraw(amount)) {
+            receiver.deposit(amount);
+            return true;
+        }
+        return false;
     }
 }
