@@ -5,23 +5,39 @@ public class BankAccount {
     double balance;
     double transactionFee;
 
-    void deposit(double amount) {
-        // TODO: modify method body
-        balance = balance + amount;
+    public BankAccount(String name, double balance) {
+        this.name = name;
+        this.balance = balance;
+        this.transactionFee = 0.0;
     }
 
-    double getBalance() {
+    public void setTransactionFee(double fee) {
+        this.transactionFee = fee;
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+
+    public double getBalance() {
         return this.balance;
     }
 
-    boolean withdraw(double amount) {
-        // TODO: modify method body
-        balance = balance - amount;
-        return true;
+    public boolean withdraw(double amount) {
+        if (amount + transactionFee <= balance && amount > 0) {
+            balance -= amount + transactionFee;
+            return true;
+        }
+        return false;
     }
 
-    boolean transfer(BankAccount receiver, double amount) {
-        // TODO: modify method body
+    public boolean transfer(BankAccount receiver, double amount) {
+        if (this.withdraw(amount)) {
+            receiver.deposit(amount);
+            return true;
+        }
         return false;
     }
 }
